@@ -1,8 +1,6 @@
 # NewLife.Map - Unified Map Component Library
 
 ![GitHub top language](https://img.shields.io/github/languages/top/newlifex/NewLife.Map?logo=github)
-
-
 ![GitHub License](https://img.shields.io/github/license/NewLifeX/NewLife.Map?logo=github)
 ![NuGet Downloads](https://img.shields.io/nuget/dt/NewLife.Map?logo=nuget)
 ![NuGet](https://img.shields.io/nuget/v/NewLife.Map?logo=nuget)
