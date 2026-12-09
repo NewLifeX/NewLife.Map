@@ -449,10 +449,11 @@ public abstract class Map : DisposeBase
 
     #region 静态
     private static Dictionary<String, Type>? _providers;
+
     /// <summary>创建指定提供者的实例</summary>
     /// <param name="provider">提供者名称。支持类型名、类型全名，或省略 Map 后缀，如 Baidu、BaiduMap、NewLife.Map.BaiduMap</param>
-    /// <remarks>优先匹配工厂注册表（可用 MapFactory.Register 注册自定义提供者，NativeAOT 下同样生效）；未命中时回退程序集反射扫描，该回退在部分裁剪/AOT 环境不可用</remarks>
     /// <returns></returns>
+    /// <remarks>优先匹配工厂注册表（可用 MapFactory.Register 注册自定义提供者，NativeAOT 下同样生效）；未命中时回退程序集反射扫描，该回退在裁剪/NativeAOT 环境会自动跳过</remarks>
     public static IMap? Create(String provider)
     {
         if (provider.IsNullOrEmpty()) return null;
@@ -464,28 +465,32 @@ public abstract class Map : DisposeBase
             if (type.Name.EqualIgnoreCase(provider) ||
                 type.Name.EqualIgnoreCase(provider + "Map") ||
                 type.FullName.EqualIgnoreCase(provider))
-                return type.CreateInstance() as IMap;
+                return CreateInstance(type);
         }
 
-        // 反射扫描程序集，发现未注册的自定义提供者；部分裁剪/AOT 环境不支持程序集类型扫描
+        // 反射扫描程序集，发现未注册的自定义提供者。AssemblyX.FindAllPlugins 在 NativeAOT 下不会加载托管程序集，扫描结果为空
+
         try
         {
             _providers ??= AssemblyX.FindAllPlugins(typeof(IMap), true).ToDictionary(e => e.Name, e => e);
 
             if (_providers.TryGetValue(provider, out var type2) ||
                 _providers.TryGetValue(provider + "Map", out type2))
-                return type2.CreateInstance() as IMap;
+                return CreateInstance(type2);
 
             type2 = provider.GetTypeEx();
-            if (type2 != null) return type2.CreateInstance() as IMap;
+            if (type2 != null) return CreateInstance(type2);
         }
         catch (NotSupportedException)
         {
-            // NativeAOT 等环境不支持程序集类型扫描，按找不到处理
+            // 部分运行时（如 NativeAOT）不支持程序集类型扫描，按找不到处理
         }
 
         return null;
     }
+
+    // 统一在这里兜住构造函数缺失，工厂注册表与反射扫描都走同一条创建路径
+    private static IMap? CreateInstance(Type type) => type.CreateInstance() as IMap;
     #endregion
 
     #region 日志
