@@ -3,7 +3,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Web;
 using NewLife.Data;
 using NewLife.Map.Models;
-using NewLife.Serialization;
 
 namespace NewLife.Map;
 
@@ -51,6 +50,11 @@ public class BaiduMap : Map, IMap
 
         return (T)dic[result];
     }
+
+    /// <summary>字典转目标对象。仅支持字典本身与字典列表，地址模型由各接口显式赋值</summary>
+    /// <param name="rs">根字典</param>
+    /// <returns></returns>
+    protected override T? Convert<T>(Object rs) where T : class => MapHelper.ConvertDictionary<T>(rs);
     #endregion
 
     #region 地理编码
@@ -146,13 +150,8 @@ public class BaiduMap : Map, IMap
 
         if (rs["addressComponent"] is IDictionary<String, Object> component)
         {
-            var reader = new JsonReader();
-            reader.ToObject(component, null, addr);
-
-            addr.Code = component["adcode"].ToInt();
-            addr.Township = component["town"] + "";
-            addr.Towncode = component["town_code"].ToInt();
-            addr.StreetNumber = component["street_number"] + "";
+            // 显式映射替代 JsonReader 反射赋值，字段名 short 版本与 GeoAddress 不同
+            MapHelper.FillBaiduAddress(addr, component);
         }
 
         // 叠加POI语义描述，让结果地址看起来更精确
@@ -249,6 +248,9 @@ public class BaiduMap : Map, IMap
         geo.Name = rs["name"] + "";
         var addr = rs["address"] + "";
         if (!addr.IsNullOrEmpty()) geo.Address = addr;
+
+        // 地址组件字段名 short 版本与 GeoAddress 不同，显式映射替代 JsonReader 反射赋值
+        if (rs["addressComponent"] is IDictionary<String, Object> component) MapHelper.FillBaiduAddress(geo, component);
 
         return geo;
     }

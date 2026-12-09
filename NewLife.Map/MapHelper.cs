@@ -5,7 +5,7 @@ namespace NewLife.Map;
 /// <summary>
 /// 助手类
 /// </summary>
-public static class MapHelper
+public static partial class MapHelper
 {
     /// <summary>坐标系转换</summary>
     /// <param name="map"></param>

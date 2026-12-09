@@ -15,8 +15,8 @@ public partial class Geo8 : Entity<Geo8>, IGeo
         //var df = Meta.Factory.AdditionalFields;
         //df.Add(nameof(Code));
 
-        // 过滤器 UserInterceptor、TimeInterceptor、IPInterceptor
-        Meta.Interceptors.Add<TimeInterceptor>();
+        // 过滤器 UserFilter、TimeFilter、IPFilter
+        Meta.Filters.Add<TimeFilter>();
 
         var sc = Meta.SingleCache;
         sc.Expire = 20 * 60;
@@ -59,7 +59,7 @@ public partial class Geo8 : Entity<Geo8>, IGeo
     #region 扩展属性
     /// <summary>地区</summary>
     [Map(nameof(Code))]
-    public String AreaName => Area.FindByIDs(Code, DistrictId, CityId, ProvinceId)?.Path;
+    public String AreaName => Area.FindByIds(Code, DistrictId, CityId, ProvinceId)?.Path;
     #endregion
 
     #region 扩展查询

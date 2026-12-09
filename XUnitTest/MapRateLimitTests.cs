@@ -7,6 +7,8 @@ using Xunit;
 
 namespace XUnitTest;
 
+[Collection("Isolated")]
+
 /// <summary>Map 基类限速与统计测试（无网络依赖）</summary>
 public class MapRateLimitTests
 {

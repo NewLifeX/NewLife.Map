@@ -3,7 +3,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Web;
 using NewLife.Data;
 using NewLife.Map.Models;
-using NewLife.Serialization;
 
 namespace NewLife.Map;
 
@@ -95,8 +94,7 @@ public class WeMap : Map, IMap
             Location = MapHelper.Create(ds["lng"], ds["lat"])
         };
 
-        var reader = new JsonReader();
-        reader.ToObject(rs, null, geo);
+        geo.Name = rs["title"] + "";
 
         if (rs["ad_info"] is IDictionary<String, Object> ad && ad.Count > 0) geo.Code = ad["adcode"].ToInt();
 
@@ -156,6 +154,11 @@ public class WeMap : Map, IMap
         return await InvokeAsync<IDictionary<String, Object>>(url, "result");
     }
 
+    /// <summary>字典转目标对象。仅支持字典本身与字典列表，地址模型由逆地理编码接口显式赋值</summary>
+    /// <param name="rs">根字典</param>
+    /// <returns></returns>
+    protected override T? Convert<T>(Object rs) where T : class => MapHelper.ConvertDictionary<T>(rs);
+
     /// <summary>根据坐标获取地址</summary>
     /// <param name="point"></param>
     /// <param name="coordtype"></param>
@@ -166,6 +169,7 @@ public class WeMap : Map, IMap
         if (rs == null || rs.Count == 0) return null;
 
         var geo = new GeoAddress { Address = rs["address"] + "", Location = point };
+        if (!geo.Address.IsNullOrEmpty()) geo.Address = geo.Address.Replace("|", null);
 
         if (rs["formatted_addresses"] is IDictionary<String, Object> formattedAddresses)
         {
@@ -180,18 +184,9 @@ public class WeMap : Map, IMap
             }
         }
 
-        if (rs["address_component"] is IDictionary<String, Object> component)
-        {
-            var reader = new JsonReader();
-            reader.ToObject(component, null, geo);
-            geo.StreetNumber = $"{component["street_number"]}";
-            geo.Country = $"{component["nation"]}";
-        }
+        if (rs["address_component"] is IDictionary<String, Object> component) MapHelper.FillWeMapAddress(geo, component);
 
-        if (rs["ad_info"] is IDictionary<String, Object> adInfo)
-        {
-            geo.Code = adInfo["adcode"].ToInt();
-        }
+        if (rs["ad_info"] is IDictionary<String, Object> adInfo) geo.Code = adInfo["adcode"].ToInt();
 
         // 替换竖线
         if (!geo.Address.IsNullOrEmpty()) geo.Address = geo.Address.Replace("|", null);

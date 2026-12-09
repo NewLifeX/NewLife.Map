@@ -5,6 +5,8 @@ using Xunit;
 
 namespace XUnitTest;
 
+[Collection("Isolated")]
+
 /// <summary>数据模型测试</summary>
 public class ModelTests
 {

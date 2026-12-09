@@ -13,6 +13,10 @@
     <Deterministic>false</Deterministic>
     <PublishAot>true</PublishAot>
     <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- 开启 AOT 分析器：PublishAot 本身只报裁剪/单文件警告，启用 IsAotCompatible 才能让调用方的反射用法（如 JSON 序列化）暴露为 IL 告警 -->
+    <IsAotCompatible>true</IsAotCompatible>
+    <!-- Json 序列化场景本身反射较深，仅在该工程内豁免分析器对调用方的 IL2026/IL3050，库代码仍按全量门禁检查 -->
+    <NoWarn>$(NoWarn);IL2026;IL3050</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

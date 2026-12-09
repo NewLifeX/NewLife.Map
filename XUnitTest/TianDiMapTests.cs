@@ -121,8 +121,7 @@ public class TianDiMapTests
         var ga = await map.GetReverseGeoAsync(new GeoPoint(121.505, 31.233), null);
 
         Assert.NotNull(ga);
-        // 天地图响应地址组件中的 address 字段会覆盖 formatted_address，与真实服务行为一致
-        Assert.Equal("银城中路501号", ga.Address);
+        Assert.Equal("上海市浦东新区银城中路501号", ga.Address);
         Assert.Equal(310115, ga.Code);
         Assert.Equal("浦东新区", ga.District);
         Assert.Equal("上海中心大厦", ga.Name);

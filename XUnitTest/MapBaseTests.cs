@@ -3,6 +3,8 @@ using Xunit;
 
 namespace XUnitTest;
 
+[Collection("Isolated")]
+
 /// <summary>Map 抽象基类基础能力测试</summary>
 public class MapBaseTests
 {

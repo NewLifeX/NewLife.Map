@@ -3,6 +3,8 @@ using Xunit;
 
 namespace XUnitTest;
 
+[Collection("Isolated")]
+
 /// <summary>集成测试。默认跳过，避免真实网络调用拖慢「全部测试」并引入环境波动</summary>
 /// <remarks>
 /// 依赖真实厂商 Key / OSM 网络 / 平台在线的测试统一使用本特性，同时保留 <c>Trait("Category", "Integration")</c>。

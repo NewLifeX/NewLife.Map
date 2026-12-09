@@ -156,7 +156,7 @@ public class AMapTests
     {
         using var stub = new StubHttpServer();
         stub.Map("/v3/config/district", """
-            {"status":"1","info":"OK","districts":[{"name":"上海市","adcode":"310000","level":"province","districts":[{"name":"浦东新区","adcode":"310115","level":"district","districts":[]}]}]}
+            {"status":"1","info":"OK","districts":[{"name":"上海市","adcode":"310000","level":["province"],"center":"121.472644,31.231706","districts":[{"name":"浦东新区","adcode":"310115","level":"district","center":"121.544700,31.221517","districts":[]}]}]}
             """);
 
         var map = new AMap { Server = stub.Server, AppKey = "test" };
@@ -165,8 +165,12 @@ public class AMapTests
         Assert.Equal(2, list.Count);
         Assert.Equal(310000, list[0].Code);
         Assert.Equal("上海市", list[0].Name);
+        Assert.Equal("province", list[0].Level);
+        Assert.Equal("121.472644,31.231706", list[0].Center);
         Assert.Equal(310115, list[1].Code);
         Assert.Equal(310000, list[1].ParentCode);
+        Assert.Equal("district", list[1].Level);
+        Assert.Equal("121.544700,31.221517", list[1].Center);
         Assert.Empty(stub.Unmatched);
     }
     #endregion

@@ -3,7 +3,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Web;
 using NewLife.Data;
 using NewLife.Map.Models;
-using NewLife.Serialization;
 
 namespace NewLife.Map;
 
@@ -64,6 +63,11 @@ public class AMap : Map, IMap
 
         return (T)dic[result];
     }
+
+    /// <summary>字典转目标对象。仅支持字典本身与字典列表，地址模型由各接口显式赋值</summary>
+    /// <param name="rs">根字典</param>
+    /// <returns></returns>
+    protected override T? Convert<T>(Object rs) where T : class => MapHelper.ConvertDictionary<T>(rs);
     #endregion
 
     #region 地理编码
@@ -103,8 +107,14 @@ public class AMap : Map, IMap
         };
         rs.Remove("location");
 
-        var reader = new JsonReader();
-        reader.ToObject(rs, null, geo);
+        geo.Name = rs["name"] + "";
+        geo.Address = rs["formatted_address"] + "";
+        geo.Province = rs["province"] + "";
+        geo.City = rs["city"] + "";
+        geo.District = rs["district"] + "";
+        geo.Township = rs["township"] + "";
+        geo.Street = rs["street"] + "";
+        geo.Level = rs["level"] + "";
 
         geo.Code = rs["adcode"].ToInt();
 
@@ -173,8 +183,9 @@ public class AMap : Map, IMap
         };
         if (rs["addressComponent"] is IDictionary<String, Object> component)
         {
-            var reader = new JsonReader();
-            reader.ToObject(component, null, geo);
+            geo.Province = $"{component["province"]}";
+            geo.City = $"{component["city"]}";
+            geo.District = $"{component["district"]}";
 
             if (component.TryGetValue("city", out var obj) && obj is not String)
                 geo.City = null;
@@ -304,7 +315,8 @@ public class AMap : Map, IMap
         var addrs = new List<GeoArea>();
 
         var root = new GeoArea();
-        new JsonReader().ToObject(geo, null, root);
+        // 显式映射替代 JsonReader 反射赋值
+        MapHelper.FillGeoArea(root, geo);
         root.Code = geo["adcode"].ToInt();
         if (parentCode > 0) root.ParentCode = parentCode;
 
