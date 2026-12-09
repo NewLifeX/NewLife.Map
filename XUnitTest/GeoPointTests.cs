@@ -6,6 +6,8 @@ using Xunit;
 
 namespace XUnitTest;
 
+[Collection("Isolated")]
+
 /// <summary>GeoPoint 坐标点与模型测试</summary>
 public class GeoPointTests
 {

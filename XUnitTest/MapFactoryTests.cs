@@ -4,6 +4,8 @@ using Xunit;
 
 namespace XUnitTest;
 
+[Collection("Isolated")]
+
 /// <summary>地图工厂与提供者注册测试</summary>
 public class MapFactoryTests
 {

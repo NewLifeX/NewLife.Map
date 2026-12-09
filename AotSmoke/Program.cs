@@ -201,6 +201,42 @@ Run("全部提供者可实例化并可释放", () =>
     }
 });
 
+Run("提供者显式取值构造与字典转换", () =>
+{
+    using var baidu = new BaiduMap();
+    using var amap = new AMap();
+    using var wemap = new WeMap();
+    using var tianditu = new TianDiTu();
+    using var nominatim = new NominatimMap();
+
+    var pt = new GeoPoint(121.511999, 31.239184);
+    foreach (var map in new Map[] { baidu, amap, wemap, tianditu, nominatim })
+    {
+        if (map.Server.IsNullOrEmpty()) throw new Exception($"{map.GetType().Name} 缺少服务地址");
+    }
+
+    // Nominatim 免费无 Key，未配置 AppKey 也应可用；其余厂商必须有 Key
+    if (!nominatim.Available) throw new Exception("Nominatim 应为可用");
+    using var baidu2 = new BaiduMap();
+    if (baidu2.Available) throw new Exception("未配置 Key 的百度应为不可用");
+
+    // 离线坐标转换走基类公式，AOT 下不得依赖反射
+    foreach (var map in new Map[] { baidu, amap, wemap, tianditu, nominatim })
+    {
+        // 百度重写了在线坐标转换，无 Key 时直接拒绝，这里只看基类公式路径
+        var list = map is BaiduMap
+            ? new TestMap().ConvertAsync([pt], "wgs84", "bd09").GetAwaiter().GetResult()
+            : map.ConvertAsync([pt], "wgs84", "bd09").GetAwaiter().GetResult();
+        if (list == null || list.Count != 1) throw new Exception($"{map.GetType().Name} 坐标转换失败");
+    }
+
+    // 腾讯提供者把字典转换为字典本身，不得触发按属性名反射复制
+    using var wemapEx = new WeMapEx();
+    var dic = new Dictionary<String, Object> { ["title"] = "上海中心大厦", ["lng"] = 121.5 };
+    var copied = wemapEx.Convert2<IDictionary<String, Object>>(dic);
+    if (copied == null || copied["title"] + "" != "上海中心大厦") throw new Exception("字典转换结果不一致");
+});
+
 Run("多语言本地化表", () =>
 {
     var saved = Localization.Culture;
@@ -248,4 +284,13 @@ internal sealed class TestMap : Map
     public void RemoveKey2(String key, DateTime reviveTime) => RemoveKey(key, reviveTime);
     public Task WaitTokenAsync2() => WaitTokenAsync();
     public Boolean IsValidKey2(String result) => IsValidKey(result);
+}
+
+/// <summary>腾讯提供者，暴露受保护的字典转换供冒烟场景调用</summary>
+internal sealed class WeMapEx : WeMap
+{
+    /// <summary>字典转目标对象</summary>
+    /// <param name="rs">根字典</param>
+    /// <returns></returns>
+    public T? Convert2<T>(Object rs) where T : class => Convert<T>(rs);
 }

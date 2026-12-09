@@ -6,7 +6,7 @@ name: aot
 # linux-loongarch64 无 NativeAOT 后端（官方不支持），以 JIT 冒烟覆盖运行期场景。
 #
 # 已知 IL 告警白名单（1 条，工具链限制）：库以旧目标框架（net45/net461/ns2.0/ns2.1）发布时，
-# Roslyn 不会把泛型参数裁剪注解传入异步状态机，Map.InvokeAsync 泛型调用 JsonHelper.Convert
+# Roslyn 不会把泛型参数裁剪注解传入异步状态机，Map.InvokeAsync 泛型调用 Convert<T>（内部 JsonHelper.Convert）
 # 会报告 IL2091；运行期行为已由 AotSmoke 各场景在原生 AOT 产物下实际执行验证。
 
 # 非阻塞说明：AOT 兼容性验证整体作为观察期门禁（continue-on-error），任一 RID 失败不阻断主流程；
@@ -43,7 +43,7 @@ jobs:
       run: |
         set -eo pipefail
         dotnet publish AotSmoke/AotSmoke.csproj -c Release -r linux-x64 -o /tmp/aot-analyzer -p:TrimmerSingleWarn=false 2>&1 | tee publish.log
-        bad=$(grep -E 'warning IL[0-9]+' publish.log | grep -v -E 'warning IL2091: NewLife\.Map\.Map\.<InvokeAsync>d__' || true)
+        bad=$(grep -E 'warning IL[0-9]+' publish.log | grep -v -E 'warning IL2091: NewLife\.Map\.Map\.Convert<' || true)
         if [ -n "$bad" ]; then
           echo "$bad"
           echo "发现白名单之外的 AOT/裁剪告警，阻断"

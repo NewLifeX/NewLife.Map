@@ -4,6 +4,8 @@ using Xunit;
 
 namespace XUnitTest;
 
+[Collection("Isolated")]
+
 /// <summary>MapHelper 静态方法测试</summary>
 public class MapHelperTests
 {

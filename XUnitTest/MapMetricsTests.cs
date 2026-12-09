@@ -7,6 +7,8 @@ using Xunit;
 
 namespace XUnitTest;
 
+[Collection("Isolated")]
+
 /// <summary>Map 基类请求链路测试：统计、密钥缺失、多 Key 计数与密钥摘除</summary>
 public class MapMetricsTests
 {

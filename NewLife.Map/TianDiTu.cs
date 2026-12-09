@@ -120,6 +120,11 @@ public class TianDiTu : Map, IMap
         return await InvokeAsync<IDictionary<String, Object>>(url, "result");
     }
 
+    /// <summary>字典转目标对象。仅支持字典本身与字典列表，地址模型由逆地理编码接口显式赋值</summary>
+    /// <param name="rs">根字典</param>
+    /// <returns></returns>
+    protected override T? Convert<T>(Object rs) where T : class => MapHelper.ConvertDictionary<T>(rs);
+
     /// <summary>根据坐标获取地址</summary>
     /// <param name="point"></param>
     /// <param name="coordtype"></param>
@@ -141,21 +146,8 @@ public class TianDiTu : Map, IMap
 
         if (rs["addressComponent"] is IDictionary<String, Object> component)
         {
-            var reader = new JsonReader();
-            reader.ToObject(component, null, addr);
-
-            addr.Country = component["nation"] + "";
-            addr.Province = component["province"] + "";
-            addr.City = component["city"] + "";
-            addr.District = component["county"] + "";
-
-            addr.Code = (component["county_code"] + "").TrimPrefix("156").ToInt();
-
-            addr.Name = component["poi"] + "";
-            addr.Title = component["address"] + "";
-
-            addr.Street = component["road"] + "";
-            addr.StreetNumber = component["street_number"] + "";
+            // 显式映射替代 JsonReader 反射赋值，字段名与 GeoAddress 不同
+            MapHelper.FillTianDiTuAddress(addr, component);
         }
 
         return addr;

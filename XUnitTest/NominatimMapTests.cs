@@ -7,6 +7,8 @@ using Xunit;
 
 namespace XUnitTest;
 
+[Collection("Isolated")]
+
 /// <summary>OSM/Nominatim 开源地图提供者测试。免费无Key，可直接请求真实服务</summary>
 public class NominatimMapTests
 {

@@ -8,6 +8,8 @@ using Xunit;
 
 namespace XUnitTest;
 
+[Collection("Isolated")]
+
 /// <summary>坐标转换测试。覆盖全部支持组合、大小写、同一坐标系、境外坐标与异常参数</summary>
 public class MapConvertTests
 {

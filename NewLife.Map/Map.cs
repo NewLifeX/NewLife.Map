@@ -250,6 +250,7 @@ public abstract class Map : DisposeBase
     /// <param name="url">目标Url</param>
     /// <param name="result">结果字段</param>
     /// <returns></returns>
+    /// <remarks>泛型参数仅用于序列化转换，需保留公开成员供 JSON 映射；旧目标框架下裁剪注解无法穿透泛型转调，故由此处声明</remarks>
     protected virtual async Task<T?> InvokeAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor | DynamicallyAccessedMemberTypes.PublicFields | DynamicallyAccessedMemberTypes.PublicProperties)] T>(String url, String? result) where T : class
     {
         LastResult = null;
@@ -263,8 +264,13 @@ public abstract class Map : DisposeBase
 
         LastResult = rs as IDictionary<String, Object?>;
 
-        return JsonHelper.Convert<T>(rs);
+        return Convert<T>(rs);
     }
+
+    /// <summary>把解析得到的字典转换为目标对象。默认使用 JSON 映射，派生类可重写以显式赋值</summary>
+    /// <param name="rs">根字典</param>
+    /// <returns></returns>
+    protected virtual T? Convert<T>(Object rs) where T : class => JsonHelper.Convert<T>(rs);
     #endregion
 
     #region 密钥管理

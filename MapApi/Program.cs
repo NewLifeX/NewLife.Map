@@ -22,8 +22,9 @@ if (Localization.Culture == null) Localization.LogCulture ??= CultureInfo.Curren
 
 var services = builder.Services;
 
-// 配置星尘。借助StarAgent，或者读取配置文件 config/star.config 中的服务器地址、应用标识、密钥
-var star = services.AddStardust(null);
+// 配置星尘。借助StarAgent，或者读取配置文件 config/star.config 中的服务器地址、应用标识、密钥。
+// 重载 (server, appId, secret) 的 server 为空时同样回退配置文件，三者皆空只能走 3 参数版本，避免与 StarOptions 重载二义
+var star = services.AddStardust(null, null, null);
 
 // 初始配置
 var set = NewLife.Setting.Current;

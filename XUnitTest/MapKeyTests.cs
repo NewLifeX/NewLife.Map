@@ -4,6 +4,8 @@ using Xunit;
 
 namespace XUnitTest;
 
+[Collection("Isolated")]
+
 /// <summary>多Key轮询与熔断测试</summary>
 public class MapKeyTests
 {

@@ -51,9 +51,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="NewLife.Core" Version="12.0.2026.1024" />
-    <!-- Stardust 暂无与 Core 12 对齐的稳定版（3.10.2026.901 仍依赖 Core 11），稳定包会触发 NU5104；待稳定版发布后升级并复测 -->
-    <PackageReference Include="NewLife.Stardust" Version="3.10.2026.1021-beta0432" />
+    <PackageReference Include="NewLife.Core" Version="12.1.2026.1201" />
+    <PackageReference Include="NewLife.Stardust" Version="3.11.2026.1201" />
   </ItemGroup>
 
   <ItemGroup>
