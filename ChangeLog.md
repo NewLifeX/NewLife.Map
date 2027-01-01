@@ -1,5 +1,31 @@
 # NewLife.Map 版本更新记录
 
+## v2.9.2027.0101 (2027-01-01)
+
+### 地图提供者
+- **逆地理字段补齐**：高德、百度、腾讯、天地图逆地理与地点检索改用显式字段映射，补齐省市区、街道、门牌与地址组件；天地图保留完整地址，不再被 `addressComponent.address` 覆盖
+- **行政区划兼容**：高德行政区划兼容 `level` 为字符串或数组两种返回，补齐 `center`/`polyline` 映射；腾讯地理编码补齐 `title` 到名称的映射
+- **扩展点**：`Map` 新增受保护 `Convert<T>`，派生类可重写字典转换；内置提供者重写为只做类型转换
+
+### NativeAOT 与裁剪
+- **显式映射替代反射**：厂商响应不再用 `JsonReader.ToObject` 按属性名反射赋值，改由 `MapHelper` 静态映射，裁剪/NativeAOT 下字段不再静默丢失
+- **统一创建路径**：`Map.Create` 的工厂注册与反射扫描两条路径统一走 `CreateInstance(Type)`，构造函数缺失统一返回 null；NativeAOT 下扫描兜底自然为空
+- **AOT 分析器**：AotSmoke 开启 `IsAotCompatible`，新增提供者显式取值与字典转换场景（18 → 19 个），IL 告警收敛为唯一 1 条白名单
+
+### 平台适配
+- **MapApi**：随 XCode 12.4 迁移 `Meta.Interceptors` → `Meta.Filters`、`Area.FindByIDs` → `FindByIds`，改用 Stardust 3 参数 `AddStardust` 消除重载二义
+- **Core 12.2 本地化**：移除旧 `ModuleInitializerAttribute` 垫片，新增模块初始化入口触发源生成器词表注册，保持 11 种语言在全部目标框架加载即生效
+
+### 依赖更新
+- 主包升级 NewLife.Core 至 12.2.2027.101、NewLife.Stardust 至 3.12.2027.101 正式版
+- 测试与示例同步升级 NewLife.Stardust.Extensions 3.12.2027.101、NewLife.XCode 12.5.2027.101、NewLife.UnitTest 1.2.2026.1201；MapApi 另升级 NewLife.IP 至 2.7.2027.101，NewLife.Cube.Core 保持 6.17.2026.1202
+
+### 测试与质量
+- **测试隔离**：确定性用例归入 `Isolated` 集合与全局语言用例串行，补充高德行政区划 `level`/`center` 断言与天地图完整地址断言；确定性测试 98 个通过，真实服务集成测试 17 个默认跳过
+- **文档**：功能清单、架构设计与需求文档同步 AOT 裁剪与依赖升级说明
+
+---
+
 ## v2.8.2026.1024 (2026-10-24)
 
 ### 运行时多语言

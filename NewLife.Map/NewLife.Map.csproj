@@ -5,7 +5,7 @@
     <Description>A unified map component library that wraps Baidu, AMap, Tencent, Tianditu and the enterprise aggregation map API, providing geocoding, reverse geocoding, distance calculation, coordinate conversion and multi-key circuit breaking.</Description>
     <Company>新生命开发团队</Company>
     <Copyright>©2002-2027 新生命开发团队</Copyright>
-    <VersionPrefix>2.8</VersionPrefix>
+    <VersionPrefix>2.9</VersionPrefix>
     <VersionSuffix>$([System.DateTime]::Now.ToString(`yyyy.MMdd`))</VersionSuffix>
     <Version>$(VersionPrefix).$(VersionSuffix)</Version>
     <FileVersion>$(Version)</FileVersion>
@@ -29,7 +29,7 @@
     <RepositoryUrl>https://github.com/NewLifeX/NewLife.Map</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>新生命团队;X组件;NewLife;地图;Map;本地化;Localization;$(AssemblyName)</PackageTags>
-    <PackageReleaseNotes>新增 11 种语言运行时本地化与带前缀日志，MapApi 支持按 Accept-Language 切换请求语言；修复天地图 POI 检索、失效密钥识别与 Nominatim 数组根解析；新增 NativeAOT/移动端冒烟与多 RID CI；确定性测试增至 98 个；升级 NewLife.Core 12.0.2026.1024 等依赖</PackageReleaseNotes>
+    <PackageReleaseNotes>修复高德、百度、腾讯、天地图逆地理编码字段映射，补齐地址组件与行政区划坐标；新增受保护 Map.Convert 泛型转换扩展点，提供者响应改用显式字段映射并兼容裁剪/NativeAOT；统一 Map.Create 提供者创建路径，AOT 冒烟场景增至 19 个；适配 NewLife.Core 12.2 本地化词表注册；升级 NewLife.Core 至 12.2.2027.101、NewLife.Stardust 至 3.12.2027.101 正式版</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
