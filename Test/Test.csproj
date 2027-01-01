@@ -12,9 +12,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="NewLife.Core" Version="12.1.2026.1201" />
-    <PackageReference Include="NewLife.Stardust.Extensions" Version="3.11.2026.1201" />
-    <PackageReference Include="NewLife.XCode" Version="12.4.2026.1201" />
+    <PackageReference Include="NewLife.Core" Version="12.2.2027.101" />
+    <PackageReference Include="NewLife.Stardust.Extensions" Version="3.12.2027.101" />
+    <PackageReference Include="NewLife.XCode" Version="12.5.2027.101" />
     <PackageReference Include="xunit.assert" Version="2.9.3" />
   </ItemGroup>
 

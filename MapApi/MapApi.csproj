@@ -24,11 +24,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="NewLife.Core" Version="12.1.2026.1201" />
+    <PackageReference Include="NewLife.Core" Version="12.2.2027.101" />
     <PackageReference Include="NewLife.Cube.Core" Version="6.17.2026.1202" />
-    <PackageReference Include="NewLife.IP" Version="2.6.2026.1024" />
-    <PackageReference Include="NewLife.Stardust.Extensions" Version="3.11.2026.1201" />
-    <PackageReference Include="NewLife.XCode" Version="12.4.2026.1201" />
+    <PackageReference Include="NewLife.IP" Version="2.7.2027.101" />
+    <PackageReference Include="NewLife.Stardust.Extensions" Version="3.12.2027.101" />
+    <PackageReference Include="NewLife.XCode" Version="12.5.2027.101" />
   </ItemGroup>
 
   <ItemGroup>
