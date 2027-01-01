@@ -5,7 +5,7 @@
     <AssemblyTitle>企业地图接口平台</AssemblyTitle>
     <Description>面向企业内部的统一地图接口平台，聚合多地图厂商能力并提供标准化地理服务访问入口</Description>
     <Company>新生命开发团队</Company>
-    <Copyright>©2002-2026 新生命开发团队</Copyright>
+    <Copyright>©2002-2027 新生命开发团队</Copyright>
     <VersionPrefix>1.1</VersionPrefix>
     <VersionSuffix>$([System.DateTime]::Now.ToString(`yyyy.MMdd`))</VersionSuffix>
     <Version>$(VersionPrefix).$(VersionSuffix)</Version>
